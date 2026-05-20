@@ -1,0 +1,2228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The New Rules of Search | Howl Marketing Training</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap');
+
+        :root {
+            --primary: #1a1a1a;
+            --accent: #FFD700;
+            --accent-dark: #D4A500;
+            --secondary: #2d2d2d;
+            --text-light: #f5f5f5;
+            --text-muted: #b3b3b3;
+            --border: #404040;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--accent);
+            padding: 0.8rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .howl-logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .header-divider {
+            width: 2px;
+            height: 20px;
+            background: var(--accent);
+        }
+
+        .training-title {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .facilitator {
+            text-align: right;
+            font-size: 0.7rem;
+        }
+
+        .facilitator-name {
+            color: var(--accent);
+            font-weight: 700;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.75rem;
+        }
+
+        .facilitator-title {
+            color: var(--text-muted);
+            font-size: 0.65rem;
+        }
+
+        /* Slides Container */
+        .slides-wrapper {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slides-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            min-width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 2rem 3rem;
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at var(--bg-x, 50%) var(--bg-y, 50%), rgba(255, 215, 0, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .slide-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        /* Slide Styles by Type */
+        .slide-title {
+            text-align: center;
+        }
+
+        .slide-title h1 {
+            font-size: 4.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(120deg, var(--accent), #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+            line-height: 1.1;
+        }
+
+        .slide-title p {
+            font-size: 1.3rem;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .slide-title .meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .meta-label {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .meta-value {
+            color: var(--accent);
+            font-size: 1.2rem;
+            font-weight: 700;
+            font-family: 'Space Mono', monospace;
+        }
+
+        /* Strategy Grid & Cards */
+        .strategy-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .strategy-card {
+            background: linear-gradient(135deg, rgba(45, 45, 45, 0.6) 0%, rgba(64, 64, 64, 0.4) 100%);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        .strategy-card:hover {
+            border-color: var(--accent);
+            background: linear-gradient(135deg, rgba(45, 45, 45, 0.8) 0%, rgba(64, 64, 64, 0.6) 100%);
+            transform: translateY(-5px);
+        }
+
+        .strategy-card.highlighted {
+            border-color: var(--accent);
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.08) 0%, rgba(255, 215, 0, 0.03) 100%);
+        }
+
+        .strategy-card.highlighted:hover {
+            border-color: var(--accent);
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.12) 0%, rgba(255, 215, 0, 0.06) 100%);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .strategy-card h3 {
+            color: var(--accent);
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .card-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            font-weight: 300;
+        }
+
+        .card-toggle {
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 0.5rem 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .card-details {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            animation: slideDown 0.3s ease forwards;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                max-height: 0;
+            }
+            to {
+                opacity: 1;
+                max-height: 200px;
+            }
+        }
+
+        .card-details.hide {
+            animation: slideUp 0.3s ease forwards;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 1;
+                max-height: 200px;
+            }
+            to {
+                opacity: 0;
+                max-height: 0;
+            }
+        }
+
+        .strategy-goal {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.15) 0%, rgba(255, 215, 0, 0.05) 100%);
+            border: 2px dashed var(--accent);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 2.5rem;
+        }
+
+        .goal-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .strategy-goal h3 {
+            color: var(--accent);
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .strategy-goal p {
+            color: var(--text-light);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        /* E-E-A-T Container & Pillars */
+        .eeat-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .eeat-pillar {
+            background: rgba(26, 26, 26, 0.8);
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .eeat-pillar:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .pillar-header {
+            padding: 1.2rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pillar-header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: skewX(-20deg);
+        }
+
+        .pillar-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            font-family: 'Space Mono', monospace;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .pillar-header h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+            margin: 0;
+        }
+
+        .pillar-content {
+            padding: 1.2rem 1rem;
+            background: rgba(45, 45, 45, 0.6);
+        }
+
+        .pillar-main {
+            color: var(--accent);
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin: 0 0 0.5rem 0;
+        }
+
+        .pillar-details {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin: 1rem 0;
+            animation: slideDown 0.3s ease forwards;
+        }
+
+        .pillar-details ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .pillar-details li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .pillar-details li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .pillar-toggle {
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 0.5rem 0;
+            margin-top: 0.5rem;
+            transition: opacity 0.3s ease;
+        }
+
+        /* E-E-A-T Impact Box */
+        .eeat-impact {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.12) 0%, rgba(255, 215, 0, 0.05) 100%);
+            border: 2px solid var(--accent);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 2.5rem;
+        }
+
+        .impact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .eeat-impact h3 {
+            color: var(--accent);
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .eeat-impact p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .impact-note {
+            background: rgba(255, 215, 0, 0.15);
+            border-left: 4px solid var(--accent);
+            padding: 1rem;
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* Feature Grid & Cards (Search Atlas) */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, rgba(45, 45, 45, 0.6) 0%, rgba(64, 64, 64, 0.4) 100%);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 1.2rem 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .feature-card:hover {
+            border-color: var(--accent);
+            background: linear-gradient(135deg, rgba(45, 45, 45, 0.8) 0%, rgba(64, 64, 64, 0.6) 100%);
+            transform: translateY(-5px);
+        }
+
+        .feature-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            min-width: 2rem;
+        }
+
+        .feature-card h3 {
+            color: var(--accent);
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .feature-summary {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin: 0.5rem 0;
+            font-weight: 300;
+        }
+
+        .feature-details {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin: 1rem 0;
+            animation: slideDown 0.3s ease forwards;
+        }
+
+        .feature-details ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .feature-details li {
+            padding: 0.4rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .feature-details li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .feature-toggle {
+            color: var(--accent);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 0.5rem 0;
+            margin-top: 0.8rem;
+        }
+
+        /* Video Benefit Grid & Cards */
+        .video-benefit-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .benefit-card {
+            background: linear-gradient(135deg, rgba(45, 45, 45, 0.6) 0%, rgba(64, 64, 64, 0.4) 100%);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 1.2rem 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .benefit-card:hover {
+            border-color: var(--accent);
+            background: linear-gradient(135deg, rgba(45, 45, 45, 0.8) 0%, rgba(64, 64, 64, 0.6) 100%);
+            transform: translateY(-5px);
+        }
+
+        .benefit-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .benefit-icon {
+            font-size: 2rem;
+            min-width: 2rem;
+        }
+
+        .benefit-card h3 {
+            color: var(--accent);
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .benefit-summary {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin: 0.5rem 0;
+            font-weight: 300;
+        }
+
+        .benefit-details {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin: 1rem 0;
+            animation: slideDown 0.3s ease forwards;
+        }
+
+        .benefit-details ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .benefit-details li {
+            padding: 0.4rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .benefit-details li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .benefit-toggle {
+            color: var(--accent);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 0.5rem 0;
+            margin-top: 0.8rem;
+        }
+
+        /* Content Slides */
+        .slide-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .slide-content h3 {
+            font-size: 1.3rem;
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .slide-content p {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-weight: 300;
+        }
+
+        .bullet-list {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .bullet-list li {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            margin-bottom: 1.2rem;
+            padding-left: 2.5rem;
+            position: relative;
+            color: var(--text-light);
+            font-weight: 300;
+        }
+
+        .bullet-list li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-size: 1.3rem;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .comparison-card {
+            background: rgba(45, 45, 45, 0.5);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .comparison-card h4 {
+            color: var(--accent);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .comparison-card p {
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .highlight {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .tool-showcase {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .tool-card {
+            background: linear-gradient(135deg, rgba(45, 45, 45, 0.7) 0%, rgba(64, 64, 64, 0.5) 100%);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 2.5rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .tool-card:hover {
+            border-color: var(--accent);
+            background: linear-gradient(135deg, rgba(45, 45, 45, 0.9) 0%, rgba(64, 64, 64, 0.7) 100%);
+            transform: translateY(-5px);
+        }
+
+        .tool-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tool-card h4 {
+            color: var(--text-light);
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .tool-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .tool-card li {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        .tool-card li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .stat-box {
+            background: rgba(255, 215, 0, 0.1);
+            border: 2px solid var(--accent);
+            border-radius: 8px;
+            padding: 1.2rem 1rem;
+            margin: 1.5rem 0;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            font-family: 'Space Mono', monospace;
+        }
+
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Navigation */
+        .navigation {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            padding: 0.8rem 1rem;
+            background: rgba(26, 26, 26, 0.95);
+            border-top: 1px solid var(--border);
+        }
+
+        .nav-button {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            font-weight: 700;
+        }
+
+        .nav-button:hover {
+            background: var(--accent);
+            color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .nav-button:active {
+            transform: scale(0.95);
+        }
+
+        .slide-counter {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--accent);
+            font-weight: 700;
+            text-align: center;
+            min-width: 70px;
+        }
+
+        .progress-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 4px;
+            background: var(--accent);
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Animations */
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .slide.active .slide-content {
+            animation: slideInRight 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        .slide.prev .slide-content {
+            animation: slideInLeft 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .slide {
+                padding: 1.5rem 2rem;
+            }
+
+            .slide-title h1 {
+                font-size: 3rem;
+            }
+
+            .slide-content h2 {
+                font-size: 2.2rem;
+            }
+
+            .comparison-grid,
+            .tool-showcase {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 0.8rem;
+                text-align: center;
+                padding: 1rem;
+            }
+
+            .header-left {
+                flex-direction: column;
+                width: 100%;
+                gap: 0.5rem;
+            }
+
+            .header-divider {
+                width: 100%;
+                height: 2px;
+            }
+
+            .howl-logo {
+                font-size: 1.4rem;
+                letter-spacing: 1px;
+            }
+
+            .training-title {
+                font-size: 0.75rem;
+                letter-spacing: 0.5px;
+            }
+
+            .facilitator {
+                font-size: 0.75rem;
+            }
+
+            .facilitator-name {
+                font-size: 0.85rem;
+            }
+
+            .facilitator-title {
+                font-size: 0.7rem;
+            }
+
+            .slide {
+                padding: 2rem 1.5rem 4.5rem 1.5rem;
+            }
+
+            .slide-title h1 {
+                font-size: 2rem;
+                margin-bottom: 1rem;
+            }
+
+            .slide-title p {
+                font-size: 1rem;
+                margin-bottom: 1rem;
+            }
+
+            .slide-title .meta {
+                flex-direction: column;
+                gap: 1rem;
+                margin-top: 1.5rem;
+            }
+
+            .slide-content h2 {
+                font-size: 1.3rem;
+                margin-bottom: 1rem;
+            }
+
+            .slide-content h3 {
+                font-size: 1.2rem;
+                margin-top: 1.5rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .slide-content p {
+                font-size: 0.95rem;
+                line-height: 1.6;
+                margin-bottom: 1rem;
+            }
+
+            .bullet-list {
+                margin: 1.5rem 0;
+            }
+
+            .bullet-list li {
+                font-size: 0.95rem;
+                line-height: 1.6;
+                margin-bottom: 0.8rem;
+                padding-left: 1.8rem;
+            }
+
+            .comparison-grid,
+            .tool-showcase {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .comparison-card,
+            .tool-card {
+                padding: 1.2rem 1rem;
+                border-radius: 8px;
+            }
+
+            .comparison-card h4,
+            .tool-card h4 {
+                font-size: 0.95rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .comparison-card p,
+            .tool-card li {
+                font-size: 0.9rem;
+                line-height: 1.5;
+            }
+
+            .tool-icon {
+                font-size: 2rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .stat-box {
+                padding: 1.2rem;
+                margin: 1rem 0;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .stat-label {
+                font-size: 0.85rem;
+            }
+
+            .strategy-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .strategy-card {
+                padding: 1.2rem 1rem;
+            }
+
+            .card-icon {
+                font-size: 2rem;
+            }
+
+            .strategy-card h3 {
+                font-size: 1.3rem;
+            }
+
+            .card-label {
+                font-size: 0.85rem;
+            }
+
+            .card-details {
+                font-size: 0.9rem;
+            }
+
+            .strategy-goal {
+                padding: 1.2rem 1rem;
+            }
+
+            .goal-icon {
+                font-size: 2rem;
+            }
+
+            .strategy-goal h3 {
+                font-size: 1.3rem;
+            }
+
+            .strategy-goal p {
+                font-size: 0.95rem;
+            }
+
+            .eeat-container {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                margin: 1.5rem 0;
+            }
+
+            .pillar-header {
+                padding: 1.2rem;
+            }
+
+            .pillar-number {
+                font-size: 2rem;
+            }
+
+            .pillar-header h3 {
+                font-size: 1.2rem;
+            }
+
+            .pillar-content {
+                padding: 1.2rem;
+            }
+
+            .pillar-main {
+                font-size: 0.9rem;
+            }
+
+            .pillar-details {
+                font-size: 0.85rem;
+                margin: 0.8rem 0;
+            }
+
+            .eeat-impact {
+                padding: 1.2rem 1rem;
+                margin-top: 1.5rem;
+            }
+
+            .impact-icon {
+                font-size: 2rem;
+            }
+
+            .eeat-impact h3 {
+                font-size: 1.2rem;
+            }
+
+            .eeat-impact p {
+                font-size: 0.9rem;
+            }
+
+            .navigation {
+                gap: 1.5rem;
+                padding: 1rem;
+            }
+
+            .nav-button {
+                width: 45px;
+                height: 45px;
+                font-size: 1.2rem;
+            }
+
+            .slide-counter {
+                font-size: 0.9rem;
+                min-width: 60px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header {
+                padding: 0.8rem;
+            }
+
+            .howl-logo {
+                font-size: 1.2rem;
+            }
+
+            .training-title {
+                font-size: 0.7rem;
+            }
+
+            .facilitator {
+                font-size: 0.7rem;
+            }
+
+            .facilitator-name {
+                font-size: 0.75rem;
+            }
+
+            .slide {
+                padding: 1rem 0.8rem;
+            }
+
+            .slide-title h1 {
+                font-size: 1.3rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .slide-title p {
+                font-size: 0.9rem;
+                margin-bottom: 1.2rem;
+            }
+
+            .slide-content h2 {
+                font-size: 1.3rem;
+                margin-bottom: 1rem;
+            }
+
+            .slide-content h3 {
+                font-size: 1rem;
+                margin-top: 1rem;
+                margin-bottom: 0.6rem;
+            }
+
+            .slide-content p {
+                font-size: 0.9rem;
+                line-height: 1.5;
+                margin-bottom: 0.8rem;
+            }
+
+            .bullet-list li {
+                font-size: 0.9rem;
+                line-height: 1.5;
+                margin-bottom: 0.7rem;
+                padding-left: 1.5rem;
+            }
+
+            .bullet-list li::before {
+                font-size: 1.2rem;
+            }
+
+            .comparison-card,
+            .tool-card {
+                padding: 1rem;
+            }
+
+            .comparison-card h4,
+            .tool-card h4 {
+                font-size: 1rem;
+                margin-bottom: 0.6rem;
+            }
+
+            .comparison-card p,
+            .tool-card li {
+                font-size: 0.85rem;
+                line-height: 1.4;
+            }
+
+            .tool-icon {
+                font-size: 1.8rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .stat-box {
+                padding: 1rem;
+                margin: 0.8rem 0;
+            }
+
+            .stat-number {
+                font-size: 1.3rem;
+            }
+
+            .stat-label {
+                font-size: 0.75rem;
+            }
+
+            .strategy-grid {
+                grid-template-columns: 1fr;
+                gap: 0.8rem;
+                margin: 1.5rem 0;
+            }
+
+            .strategy-card {
+                padding: 1.2rem;
+                border-radius: 10px;
+            }
+
+            .card-icon {
+                font-size: 1.8rem;
+                margin-bottom: 0.6rem;
+            }
+
+            .strategy-card h3 {
+                font-size: 1.2rem;
+                margin-bottom: 0.2rem;
+            }
+
+            .card-label {
+                font-size: 0.8rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .card-toggle {
+                font-size: 0.75rem;
+            }
+
+            .card-details {
+                font-size: 0.85rem;
+                margin-top: 0.8rem;
+                padding-top: 0.8rem;
+            }
+
+            .strategy-goal {
+                padding: 1.2rem;
+                margin-top: 1.5rem;
+            }
+
+            .goal-icon {
+                font-size: 1.8rem;
+                margin-bottom: 0.6rem;
+            }
+
+            .strategy-goal h3 {
+                font-size: 1.2rem;
+                margin-bottom: 0.6rem;
+            }
+
+            .strategy-goal p {
+                font-size: 0.9rem;
+            }
+
+            .eeat-container {
+                grid-template-columns: 1fr;
+                gap: 0.8rem;
+                margin: 1.5rem 0;
+            }
+
+            .eeat-pillar {
+                border-radius: 10px;
+            }
+
+            .pillar-header {
+                padding: 1rem;
+                gap: 0.8rem;
+            }
+
+            .pillar-number {
+                font-size: 1.8rem;
+            }
+
+            .pillar-header h3 {
+                font-size: 0.95rem;
+            }
+
+            .pillar-content {
+                padding: 1rem;
+            }
+
+            .pillar-main {
+                font-size: 0.85rem;
+                margin-bottom: 0.4rem;
+            }
+
+            .pillar-details {
+                font-size: 0.8rem;
+                margin: 0.6rem 0;
+            }
+
+            .pillar-details li {
+                padding: 0.4rem 0;
+                padding-left: 1.3rem;
+            }
+
+            .pillar-toggle {
+                font-size: 0.7rem;
+                padding: 0.4rem 0;
+                margin-top: 0.4rem;
+            }
+
+            .eeat-impact {
+                padding: 1.2rem;
+                margin-top: 1.5rem;
+                border-radius: 10px;
+            }
+
+            .impact-icon {
+                font-size: 1.8rem;
+                margin-bottom: 0.6rem;
+            }
+
+            .eeat-impact h3 {
+                font-size: 0.95rem;
+                margin-bottom: 0.6rem;
+            }
+
+            .eeat-impact p {
+                font-size: 0.85rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .feature-grid,
+            .video-benefit-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                margin: 1rem 0;
+            }
+
+            .feature-card,
+            .benefit-card {
+                padding: 1.2rem;
+            }
+
+            .feature-header,
+            .benefit-header {
+                gap: 0.8rem;
+                margin-bottom: 0.6rem;
+            }
+
+            .feature-icon,
+            .benefit-icon {
+                font-size: 1.8rem;
+            }
+
+            .feature-card h3,
+            .benefit-card h3 {
+                font-size: 0.95rem;
+            }
+
+            .feature-summary,
+            .benefit-summary {
+                font-size: 0.85rem;
+                margin: 0.4rem 0;
+            }
+
+            .feature-details,
+            .benefit-details {
+                font-size: 0.85rem;
+                margin: 0.8rem 0;
+            }
+
+            .feature-toggle,
+            .benefit-toggle {
+                font-size: 0.7rem;
+                padding: 0.3rem 0;
+                margin-top: 0.6rem;
+            }
+
+            .navigation {
+                gap: 1rem;
+                padding: 0.8rem;
+            }
+
+            .nav-button {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+
+            .slide-counter {
+                font-size: 0.8rem;
+                min-width: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="header-left">
+                <div class="howl-logo">HOWL</div>
+                <div class="header-divider"></div>
+                <div class="training-title">The New Rules of Search</div>
+            </div>
+            <div class="facilitator">
+                <div class="facilitator-name">MARÍA DE LA CRUZ</div>
+                <div class="facilitator-title">Head of AI Search and SEO</div>
+            </div>
+        </div>
+
+        <!-- Slides -->
+        <div class="slides-wrapper">
+            <div class="slides-container" id="slidesContainer">
+
+                <!-- Slide 1: Title -->
+                <div class="slide active slide-title" style="--bg-x: 50%; --bg-y: 50%;">
+                    <div class="slide-content">
+                        <h1>The New Rules of Search</h1>
+                        <p>AI, Generative Overviews, and the SEO/GEO Transformation</p>
+                        <div class="meta">
+                            <div class="meta-item">
+                                <span class="meta-label">Duration</span>
+                                <span class="meta-value">15 min</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Audience</span>
+                                <span class="meta-value">All Teams</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Level</span>
+                                <span class="meta-value">Entry ✓</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 2: Integrated SEO Strategy Diagram -->
+                <div class="slide">
+                    <div class="slide-content">
+                        <h2 style="text-align: center; margin-bottom: 2.5rem;">Integrated SEO Strategy</h2>
+                        <p style="text-align: center; color: var(--text-muted); margin-bottom: 2.5rem; font-size: 1rem;">Traditional SEO is the foundation. All other optimizations build on top to achieve total online presence.</p>
+                        
+                        <div class="strategy-grid">
+                            <!-- AIO Card -->
+                            <div class="strategy-card" onclick="toggleCardInfo(this)">
+                                <div class="card-icon">🤖</div>
+                                <h3>AIO</h3>
+                                <p class="card-label">Artificial Intelligence Optimization</p>
+                                <div class="card-toggle">Click to expand</div>
+                                <div class="card-details" style="display: none;">
+                                    <p>Answer user questions directly on AI platforms, search engines with AI, and voice search responses.</p>
+                                </div>
+                            </div>
+
+                            <!-- GEO Card -->
+                            <div class="strategy-card highlighted" onclick="toggleCardInfo(this)">
+                                <div class="card-icon">✨</div>
+                                <h3>GEO</h3>
+                                <p class="card-label">Generative Engine Optimization</p>
+                                <div class="card-toggle">Click to expand</div>
+                                <div class="card-details" style="display: none;">
+                                    <p>Optimize content to be cited by generative AI engines (ChatGPT, Perplexity, Claude). Brand presence in AI results.</p>
+                                </div>
+                            </div>
+
+                            <!-- AEO Card -->
+                            <div class="strategy-card" onclick="toggleCardInfo(this)">
+                                <div class="card-icon">💡</div>
+                                <h3>AEO</h3>
+                                <p class="card-label">Answer Engine Optimization</p>
+                                <div class="card-toggle">Click to expand</div>
+                                <div class="card-details" style="display: none;">
+                                    <p>Focus on rapid, definitive answers using authoritative content. Win featured snippets and direct answers in SERPs.</p>
+                                </div>
+                            </div>
+
+                            <!-- SXO Card -->
+                            <div class="strategy-card" onclick="toggleCardInfo(this)">
+                                <div class="card-icon">👥</div>
+                                <h3>SXO</h3>
+                                <p class="card-label">Search Experience Optimization</p>
+                                <div class="card-toggle">Click to expand</div>
+                                <div class="card-details" style="display: none;">
+                                    <p>Ensure exceptional user experience: search navigation, site speed, intent matching, and conversion actions.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Center Goal -->
+                        <div class="strategy-goal">
+                            <div class="goal-icon">🏆</div>
+                            <h3>Satisfied Client</h3>
+                            <p>The unified goal: meet user intent at every touchpoint of their search journey.</p>
+                        </div>
+
+                        <p style="text-align: center; color: var(--text-muted); font-size: 0.95rem; margin-top: 1.5rem;"><em>Click any card above to learn more</em></p>
+                    </div>
+                </div>
+
+                <!-- Slide 3: The Shift -->
+                <div class="slide">
+                    <div class="slide-content">
+                        <h2>The Search Landscape is Shifting</h2>
+                        <p style="color: var(--text-muted); margin-top: 1.5rem;">Traditional SEO wins traffic by ranking in search results. But search itself is changing.</p>
+                        
+                        <div style="margin-top: 3rem;">
+                            <h3>Three Forces Reshaping Search:</h3>
+                            <ul class="bullet-list">
+                                <li><span class="highlight">AI Overviews</span> – Google's AI-generated summaries appear at the top of search results</li>
+                                <li><span class="highlight">Generative AI Search Engines</span> – ChatGPT, Perplexity, Claude compete with Google</li>
+                                <li><span class="highlight">GEO (Generative Engine Optimization)</span> – A new discipline to win visibility in AI-powered search</li>
+                            </ul>
+                        </div>
+
+                        <div class="stat-box">
+                            <div class="stat-number">35%</div>
+                            <div class="stat-label">of Google searches now show AI Overviews</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 3: Traditional SEO -->
+                <div class="slide">
+                    <div class="slide-content">
+                        <h2>SEO: Traditional Search Rankings</h2>
+                        <p style="color: var(--text-muted); margin-top: 1.5rem;">The fundamentals that still win visibility in organic search results.</p>
+                        
+                        <div class="comparison-grid">
+                            <div class="comparison-card">
+                                <h4>🎯 What It Is</h4>
+                                <p>Optimizing content and site structure so your pages rank higher in traditional search results (positions 1-10 on Google).</p>
+                            </div>
+                            <div class="comparison-card">
+                                <h4>📊 Key Metrics</h4>
+                                <p>Click-through rate (CTR), ranking position, organic traffic, keyword volume, domain authority, backlinks.</p>
+                            </div>
+                            <div class="comparison-card">
+                                <h4>✅ What Works Now</h4>
+                                <p>High-quality content, strategic keyword placement, technical SEO, mobile optimization, page speed, E-E-A-T signals.</p>
+                            </div>
+                            <div class="comparison-card">
+                                <h4>⚠️ What's Changing</h4>
+                                <p>AI Overviews reduce CTR to top results. Long-tail keywords matter less. User intent and expertise matter more than ever.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 4: AI Overviews Impact -->
+                <div class="slide">
+                    <div class="slide-content">
+                        <h2>AI Overviews: The New SERP Real Estate</h2>
+                        <p style="color: var(--text-muted); margin-top: 1.5rem;">Google's AI-generated answer appears before traditional search results.</p>
+                        
+                        <h3>The Impact on SEO:</h3>
+                        <ul class="bullet-list">
+                            <li><span class="highlight">Lower CTR to position #1</span> – Users see the answer at the top; fewer clicks to organic results</li>
+                            <li><span class="highlight">Citation matters</span> – Your content can be cited in the Overview, driving brand visibility even if CTR drops</li>
+                            <li><span class="highlight">Authority signals are critical</span> – Only high E-E-A-T content gets cited in Overviews</li>
+                            <li><span class="highlight">Conversational queries benefit most</span> – Overviews appear most for "how-to," "what is," and informational queries</li>
+                        </ul>
+
+                        <div class="stat-box">
+                            <div class="stat-number">-18%</div>
+                            <div class="stat-label">Average CTR drop for position #1 with AI Overview</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 5: GEO Intro -->
+                <div class="slide">
+                    <div class="slide-content">
+                        <h2>GEO: The New Frontier</h2>
+                        <p style="color: var(--text-muted); margin-top: 1.5rem;">Generative Engine Optimization – optimizing for ChatGPT, Perplexity, Claude, and other AI search tools.</p>
+                        
+                        <h3>Why GEO Matters Now:</h3>
+                        <ul class="bullet-list">
+                            <li><span class="highlight">Direct competition with Google</span> – AI search engines answer questions without clicking through</li>
+                            <li><span class="highlight">Your content reaches users differently</span> – Cited as source, not ranked; AI tools read your full content</li>
+                            <li><span class="highlight">New citation-based authority</span> – Being cited by ChatGPT/Perplexity is the new #1 ranking position</li>
+                            <li><span class="highlight">Robots.txt and crawl optimization matter differently</span> – Some AI tools scrape; others don't. You control what they see.</li>
+                        </ul>
+
+                        <div class="stat-box">
+                            <div class="stat-number">46M</div>
+                            <div class="stat-label">Weekly active users on ChatGPT (as of Q1 2025)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 6: SEO vs GEO Rules -->
+                <div class="slide">
+                    <div class="slide-content">
+                        <h2>SEO vs GEO: The Rule Changes</h2>
+                        
+                        <div class="comparison-grid" style="margin-top: 2.5rem;">
+                            <div class="comparison-card">
+                                <h4>🔍 SEO (Google)</h4>
+                                <ul style="list-style: none; padding: 0;">
+                                    <li style="margin-bottom: 1rem; padding-left: 0;"><strong style="color: var(--accent);">Goal:</strong> Rank #1-10</li>
+                                    <li style="margin-bottom: 1rem; padding-left: 0;"><strong style="color: var(--accent);">Strategy:</strong> Backlinks, authority, CTR</li>
+                                    <li style="margin-bottom: 1rem; padding-left: 0;"><strong style="color: var(--accent);">Metric:</strong> Organic traffic</li>
+                                    <li style="margin-bottom: 1rem; padding-left: 0;"><strong style="color: var(--accent);">Update Risk:</strong> Algorithm changes</li>
+                                </ul>
+                            </div>
+                            <div class="comparison-card">
+                                <h4>🤖 GEO (AI Search)</h4>
+                                <ul style="list-style: none; padding: 0;">
+                                    <li style="margin-bottom: 1rem; padding-left: 0;"><strong style="color: var(--accent);">Goal:</strong> Get cited</li>
+                                    <li style="margin-bottom: 1rem; padding-left: 0;"><strong style="color: var(--accent);">Strategy:</strong> Data, structure, accessibility</li>
+                                    <li style="margin-bottom: 1rem; padding-left: 0;"><strong style="color: var(--accent);">Metric:</strong> Citation volume</li>
+                                    <li style="margin-bottom: 1rem; padding-left: 0;"><strong style="color: var(--accent);">Update Risk:</strong> Crawling policies change</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <p style="margin-top: 1.5rem; color: var(--text-muted); font-size: 0.95rem;"><strong style="color: var(--accent);">Bottom line:</strong> Both matter. SEO drives clicks. GEO builds authority and reach on AI platforms. You need both.</p>
+                    </div>
+                </div>
+
+                <!-- Slide 7: GEO Tactics -->
+                <div class="slide">
+                    <div class="slide-content">
+                        <h2>GEO Tactics: Getting Cited in AI Search</h2>
+                        
+                        <h3 style="margin-top: 1.5rem;">Five ways to optimize for AI-powered search engines:</h3>
+                        <ul class="bullet-list">
+                            <li><span class="highlight">Publish original data & research</span> – AI tools prefer primary sources. A unique study beats a blog post.</li>
+                            <li><span class="highlight">Use structured data (Schema.org)</span> – Mark up facts, statistics, author info, and publication dates so AI tools understand context.</li>
+                            <li><span class="highlight">Allow AI tool crawling in robots.txt</span> – Make sure ChatGPT, Perplexity, and Claude bots can access your content. (Some block them.)</li>
+                            <li><span class="highlight">Build citation-worthy formatting</span> – Use clear headers, bullet points, tables, and stats that are easy to pull and cite.</li>
+                            <li><span class="highlight">Establish entity consistency</span> – Use the same brand name, terminology, and author names across all pages so AI tools recognize you as an authority.</li>
+                        </ul>
+
+                        <div class="stat-box" style="margin-top: 2.5rem;">
+                            <div class="stat-label" style="margin-bottom: 0.5rem;">GEO is not about keywords. It's about being CITEABLE.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 8: E-E-A-T Framework -->
+                <div class="slide">
+                    <div class="slide-content">
+                        <h2 style="text-align: center; margin-bottom: 0.3rem; font-size: 2.5rem;">E-E-A-T Framework</h2>
+                        <p style="text-align: center; color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.9rem;">The Four Pillars of Content Authority & Trust</p>
+                        
+                        <div class="eeat-container">
+                            <!-- Experience Pillar -->
+                            <div class="eeat-pillar" onclick="toggleEEATInfo(this)">
+                                <div class="pillar-header" style="background: linear-gradient(135deg, #FF6B6B 0%, #FF8E72 100%);">
+                                    <div class="pillar-number">1</div>
+                                    <h3>Experience</h3>
+                                </div>
+                                <div class="pillar-content">
+                                    <p class="pillar-main">Real-world knowledge & hands-on expertise</p>
+                                    <div class="pillar-details" style="display: none;">
+                                        <ul>
+                                            <li>Author has personally done/experienced what they write about</li>
+                                            <li>Case studies from actual client work</li>
+                                            <li>Industry certifications & years of practice</li>
+                                            <li>Live examples or demos of solutions</li>
+                                        </ul>
+                                    </div>
+                                    <div class="pillar-toggle">Click to expand</div>
+                                </div>
+                            </div>
+
+                            <!-- Expertise Pillar -->
+                            <div class="eeat-pillar" onclick="toggleEEATInfo(this)">
+                                <div class="pillar-header" style="background: linear-gradient(135deg, #4ECDC4 0%, #44A08D 100%);">
+                                    <div class="pillar-number">2</div>
+                                    <h3>Expertise</h3>
+                                </div>
+                                <div class="pillar-content">
+                                    <p class="pillar-main">Demonstrated skill & deep knowledge</p>
+                                    <div class="pillar-details" style="display: none;">
+                                        <ul>
+                                            <li>Author credentials & professional background</li>
+                                            <li>Published research or recognized work</li>
+                                            <li>Speaking engagements at industry events</li>
+                                            <li>Clear subject matter knowledge in writing</li>
+                                        </ul>
+                                    </div>
+                                    <div class="pillar-toggle">Click to expand</div>
+                                </div>
+                            </div>
+
+                            <!-- Authoritativeness Pillar -->
+                            <div class="eeat-pillar" onclick="toggleEEATInfo(this)">
+                                <div class="pillar-header" style="background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);">
+                                    <div class="pillar-number">3</div>
+                                    <h3>Authoritativeness</h3>
+                                </div>
+                                <div class="pillar-content">
+                                    <p class="pillar-main">Recognition & credibility in the field</p>
+                                    <div class="pillar-details" style="display: none;">
+                                        <ul>
+                                            <li>Backlinks from reputable sources</li>
+                                            <li>Brand mentions in major publications</li>
+                                            <li>Industry awards & recognitions</li>
+                                            <li>Media features & expert quotes</li>
+                                        </ul>
+                                    </div>
+                                    <div class="pillar-toggle">Click to expand</div>
+                                </div>
+                            </div>
+
+                            <!-- Trustworthiness Pillar -->
+                            <div class="eeat-pillar" onclick="toggleEEATInfo(this)">
+                                <div class="pillar-header" style="background: linear-gradient(135deg, #6C63FF 0%, #5A67D8 100%);">
+                                    <div class="pillar-number">4</div>
+                                    <h3>Trustworthiness</h3>
+                                </div>
+                                <div class="pillar-content">
+                                    <p class="pillar-main">Reliability, transparency & user safety</p>
+                                    <div class="pillar-details" style="display: none;">
+                                        <ul>
+                                            <li>Clear author bio with credentials</li>
+                                            <li>Transparent about conflicts of interest</li>
+                                            <li>Fact-checked & sourced claims</li>
+                                            <li>Secure website (HTTPS) & privacy policy</li>
+                                        </ul>
+                                    </div>
+                                    <div class="pillar-toggle">Click to expand</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- E-E-A-T Impact Box -->
+                        <div class="eeat-impact" style="margin-top: 1.5rem;">
+                            <div class="impact-icon">📈</div>
+                            <h3>Why E-E-A-T Matters for Us</h3>
+                            <p>Google prioritizes E-E-A-T signals when ranking content. AI search engines (ChatGPT, Perplexity) also use these signals to decide whose content to cite. Our clients win when we build authority across all four pillars.</p>
+                            <div class="impact-note">Strong E-E-A-T = Higher rankings + More citations in AI search</div>
+                        </div>
+
+                        <p style="text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-top: 1rem;"><em>Click any pillar to expand</em></p>
+                    </div>
+                </div>
+
+                <!-- Slide 9: Search Atlas: Our SEO Power Tool -->
+                <div class="slide">
+                    <div class="slide-content">
+                        <h2 style="text-align: center; margin-bottom: 0.5rem;">Search Atlas: Our Power Tool</h2>
+                        <p style="text-align: center; color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.95rem;">Rank tracking, Keyword Research, Backlink Analysis—all-in-one for our clients</p>
+                        
+                        <div class="feature-grid">
+                            <!-- Feature 1 -->
+                            <div class="feature-card" onclick="toggleFeature(this)">
+                                <div class="feature-header">
+                                    <div class="feature-icon">📊</div>
+                                    <h3>Rank Tracking</h3>
+                                </div>
+                                <p class="feature-summary">Track every keyword our clients care about</p>
+                                <div class="feature-details" style="display: none;">
+                                    <ul>
+                                        <li>Monitor 200+ countries & languages</li>
+                                        <li>Daily ranking updates</li>
+                                        <li>Competitor rank tracking side-by-side</li>
+                                        <li>Traffic impact forecasting</li>
+                                    </ul>
+                                </div>
+                                <div class="feature-toggle">Tap to expand</div>
+                            </div>
+
+                            <!-- Feature 2 -->
+                            <div class="feature-card" onclick="toggleFeature(this)">
+                                <div class="feature-header">
+                                    <div class="feature-icon">🔍</div>
+                                    <h3>Keyword Research</h3>
+                                </div>
+                                <p class="feature-summary">Find the keywords we should target</p>
+                                <div class="feature-details" style="display: none;">
+                                    <ul>
+                                        <li>Search volume & difficulty analysis</li>
+                                        <li>Competitor keyword gaps</li>
+                                        <li>Long-tail opportunity discovery</li>
+                                        <li>Content brief generation</li>
+                                    </ul>
+                                </div>
+                                <div class="feature-toggle">Tap to expand</div>
+                            </div>
+
+                            <!-- Feature 3 -->
+                            <div class="feature-card" onclick="toggleFeature(this)">
+                                <div class="feature-header">
+                                    <div class="feature-icon">🔗</div>
+                                    <h3>Backlink Analysis</h3>
+                                </div>
+                                <p class="feature-summary">Build authority for our clients</p>
+                                <div class="feature-details" style="display: none;">
+                                    <ul>
+                                        <li>Monitor inbound links in real-time</li>
+                                        <li>Competitor backlink strategy</li>
+                                        <li>Link building opportunities</li>
+                                        <li>Domain authority tracking</li>
+                                    </ul>
+                                </div>
+                                <div class="feature-toggle">Tap to expand</div>
+                            </div>
+
+                            <!-- Feature 4 -->
+                            <div class="feature-card" onclick="toggleFeature(this)">
+                                <div class="feature-header">
+                                    <div class="feature-icon">📈</div>
+                                    <h3>Client Dashboards</h3>
+                                </div>
+                                <p class="feature-summary">Show our clients their progress</p>
+                                <div class="feature-details" style="display: none;">
+                                    <ul>
+                                        <li>White-labeled reports for clients</li>
+                                        <li>Automated monthly deliverables</li>
+                                        <li>Real-time rank & traffic visibility</li>
+                                        <li>Saves us 2-3 hours per week per client</li>
+                                    </ul>
+                                </div>
+                                <div class="feature-toggle">Tap to expand</div>
+                            </div>
+
+                            <!-- Feature 5 -->
+                            <div class="feature-card" onclick="toggleFeature(this)">
+                                <div class="feature-header">
+                                    <div class="feature-icon">⚙️</div>
+                                    <h3>Technical Audits</h3>
+                                </div>
+                                <p class="feature-summary">Identify & fix SEO issues</p>
+                                <div class="feature-details" style="display: none;">
+                                    <ul>
+                                        <li>On-page SEO issues</li>
+                                        <li>Site architecture problems</li>
+                                        <li>Mobile-friendliness check</li>
+                                        <li>Core Web Vitals analysis</li>
+                                    </ul>
+                                </div>
+                                <div class="feature-toggle">Tap to expand</div>
+                            </div>
+
+                            <!-- Feature 6 -->
+                            <div class="feature-card" onclick="toggleFeature(this)">
+                                <div class="feature-header">
+                                    <div class="feature-icon">🎯</div>
+                                    <h3>Quick Wins</h3>
+                                </div>
+                                <p class="feature-summary">Find easy ranking opportunities</p>
+                                <div class="feature-details" style="display: none;">
+                                    <ul>
+                                        <li>Low-competition keyword alerts</li>
+                                        <li>Content optimization suggestions</li>
+                                        <li>Internal linking recommendations</li>
+                                        <li>Quick wins report monthly</li>
+                                    </ul>
+                                </div>
+                                <div class="feature-toggle">Tap to expand</div>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 1.5rem; padding: 1.2rem; background: rgba(255, 215, 0, 0.1); border-left: 4px solid var(--accent); border-radius: 6px;">
+                            <p style="color: var(--text-light); font-size: 0.95rem; margin: 0;"><strong style="color: var(--accent);">How we use it:</strong> Search Atlas powers our daily workflow—every client strategy starts here. We track, analyze, recommend, and report—all from one dashboard.</p>
+                        </div>
+
+                        <p style="text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-top: 1rem;"><em>Click any feature to see what we can do</em></p>
+                    </div>
+                </div>
+
+                <!-- Slide 10: Profund: Our AI Intelligence Layer -->
+                <div class="slide">
+                    <div class="slide-content">
+                        <h2>Profund: Our AI Intelligence Layer</h2>
+                        <p style="color: var(--text-muted); margin-top: 1.5rem;">AI-powered insights that turn data into strategy for our clients.</p>
+                        
+                        <div class="tool-showcase">
+                            <div class="tool-card">
+                                <div class="tool-icon">🧠</div>
+                                <h4>What Profund Does for Us</h4>
+                                <ul>
+                                    <li>AI analysis of what content performs best</li>
+                                    <li>Entity & topic mapping (what our clients own)</li>
+                                    <li>Content recommendations based on competitor success</li>
+                                    <li>Identify content clusters & pillar opportunities</li>
+                                    <li>GEO-specific insights for AI search optimization</li>
+                                </ul>
+                            </div>
+                            <div class="tool-card">
+                                <div class="tool-icon">🎯</div>
+                                <h4>Our Workflow</h4>
+                                <ul>
+                                    <li>Use Search Atlas to find keyword gaps</li>
+                                    <li>Use Profund to structure our content response</li>
+                                    <li>Create optimized content for SEO + GEO</li>
+                                    <li>Track performance with Search Atlas</li>
+                                    <li>Iterate based on Profund insights</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <p style="margin-top: 1.5rem; color: var(--text-muted); font-size: 0.95rem;"><strong style="color: var(--accent);">Our edge:</strong> Search Atlas + Profund together give us data + intelligence. We see what to rank for and how to rank for it.</p>
+                    </div>
+                </div>
+
+                <!-- Slide 11: Video Strategy for LLM Optimization -->
+                <div class="slide">
+                    <div class="slide-content">
+                        <h2 style="text-align: center;">Why Video is Becoming Essential for GEO</h2>
+                        <p style="text-align: center; color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.95rem;">Video content is the fastest way to build authority and get cited in LLMs</p>
+                        
+                        <div class="video-benefit-grid">
+                            <!-- Benefit 1 -->
+                            <div class="benefit-card" onclick="toggleBenefit(this)">
+                                <div class="benefit-header">
+                                    <div class="benefit-icon">🎥</div>
+                                    <h3>Authority Faster</h3>
+                                </div>
+                                <p class="benefit-summary">Video builds trust & expertise signals instantly</p>
+                                <div class="benefit-details" style="display: none;">
+                                    <ul>
+                                        <li>Face-on-camera (author presence)</li>
+                                        <li>Live demonstrations of expertise</li>
+                                        <li>Case study walkthrough videos</li>
+                                        <li>LLMs prioritize content with author credibility</li>
+                                    </ul>
+                                </div>
+                                <div class="benefit-toggle">Expand</div>
+                            </div>
+
+                            <!-- Benefit 2 -->
+                            <div class="benefit-card" onclick="toggleBenefit(this)">
+                                <div class="benefit-header">
+                                    <div class="benefit-icon">🤖</div>
+                                    <h3>LLM Citation Gold</h3>
+                                </div>
+                                <p class="benefit-summary">Video transcripts are perfect citation sources</p>
+                                <div class="benefit-details" style="display: none;">
+                                    <ul>
+                                        <li>Video + transcript = original, citable content</li>
+                                        <li>ChatGPT can cite "as mentioned in the video"</li>
+                                        <li>Unique perspective > text-only content</li>
+                                        <li>Higher chance of being cited as source</li>
+                                    </ul>
+                                </div>
+                                <div class="benefit-toggle">Expand</div>
+                            </div>
+
+                            <!-- Benefit 3 -->
+                            <div class="benefit-card" onclick="toggleBenefit(this)">
+                                <div class="benefit-header">
+                                    <div class="benefit-icon">📱</div>
+                                    <h3>Multi-Platform Authority</h3>
+                                </div>
+                                <p class="benefit-summary">YouTube becomes your second domain</p>
+                                <div class="benefit-details" style="display: none;">
+                                    <ul>
+                                        <li>YouTube is the #2 search engine globally</li>
+                                        <li>Video results in Google SERPs & AI Overviews</li>
+                                        <li>Channel authority = personal brand authority</li>
+                                        <li>Consistent uploads signal active expertise</li>
+                                    </ul>
+                                </div>
+                                <div class="benefit-toggle">Expand</div>
+                            </div>
+
+                            <!-- Benefit 4 -->
+                            <div class="benefit-card" onclick="toggleBenefit(this)">
+                                <div class="benefit-header">
+                                    <div class="benefit-icon">📊</div>
+                                    <h3>Data & Engagement</h3>
+                                </div>
+                                <p class="benefit-summary">Video provides both proof & engagement signals</p>
+                                <div class="benefit-details" style="display: none;">
+                                    <ul>
+                                        <li>Watch time = engagement proof</li>
+                                        <li>Comments = real-world feedback & questions</li>
+                                        <li>Subscriber growth = trust signal</li>
+                                        <li>Linked from blog posts = backlink boost</li>
+                                    </ul>
+                                </div>
+                                <div class="benefit-toggle">Expand</div>
+                            </div>
+
+                            <!-- Benefit 5 -->
+                            <div class="benefit-card" onclick="toggleBenefit(this)">
+                                <div class="benefit-header">
+                                    <div class="benefit-icon">🔗</div>
+                                    <h3>Content Repurposing</h3>
+                                </div>
+                                <p class="benefit-summary">One video = multiple formats for GEO</p>
+                                <div class="benefit-details" style="display: none;">
+                                    <ul>
+                                        <li>Video transcript → blog post with video embed</li>
+                                        <li>Video clips → TikTok, YouTube Shorts, LinkedIn</li>
+                                        <li>Video quotes → social media snippets</li>
+                                        <li>More content surfaces = more citation opportunities</li>
+                                    </ul>
+                                </div>
+                                <div class="benefit-toggle">Expand</div>
+                            </div>
+
+                            <!-- Benefit 6 -->
+                            <div class="benefit-card" onclick="toggleBenefit(this)">
+                                <div class="benefit-header">
+                                    <div class="benefit-icon">🎓</div>
+                                    <h3>The Pattern</h3>
+                                </div>
+                                <p class="benefit-summary">Why industry leaders use video for authority</p>
+                                <div class="benefit-details" style="display: none;">
+                                    <ul>
+                                        <li>MrBeast, Russell Brunson, Ali Abdaal</li>
+                                        <li>Consistent video = consistent authority</li>
+                                        <li>LLMs cite "the video" as if it's a source</li>
+                                        <li>Video creators get asked for partnerships</li>
+                                    </ul>
+                                </div>
+                                <div class="benefit-toggle">Expand</div>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 1.5rem; padding: 1.2rem; background: linear-gradient(135deg, rgba(255, 215, 0, 0.12) 0%, rgba(255, 215, 0, 0.05) 100%); border: 2px solid var(--accent); border-radius: 8px;">
+                            <p style="color: var(--text-light); font-size: 0.95rem; margin: 0;"><strong style="color: var(--accent);">For our clients:</strong> A video strategy isn't optional anymore. It's the fastest path to authority, citations, and visibility in LLM search. This is where we add value.</p>
+                        </div>
+
+                        <p style="text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-top: 1rem;"><em>Click any benefit to expand</em></p>
+                    </div>
+                </div>
+
+                <!-- Slide 12: How We Win at Howl -->
+                <div class="slide">
+                    <div class="slide-content">
+                        <h2>How We Win at Howl</h2>
+                        
+                        <h3 style="margin-top: 1.5rem;">Our Service Vertical: Lead Generation + SEO/GEO</h3>
+                        <ul class="bullet-list">
+                            <li><span class="highlight">Content & Social</span> – We create original, citeable content that wins both SEO rankings AND AI search citations</li>
+                            <li><span class="highlight">Lead Generation (LinkedIn Outreach)</span> – We use AI insights to target buyer intent; supplement with direct outreach</li>
+                            <li><span class="highlight">Email Marketing</span> – We nurture leads captured from AI platforms + SEO combined</li>
+                            <li><span class="highlight">SEO</span> – We optimize for high-intent keywords (highest conversion potential)</li>
+                            <li><span class="highlight">GEO</span> – We optimize content to be cited in AI search; build authority on ChatGPT, Perplexity, Claude</li>
+                            <li><span class="highlight">Video Strategy</span> – We leverage video as the fastest path to authority and LLM citations</li>
+                        </ul>
+
+                        <div class="stat-box" style="margin-top: 2.5rem;">
+                            <div class="stat-label">Our unfair advantage: We optimize for EVERYTHING—clicks, citations, authority, and conversion. Most agencies only do SEO. We own the entire search stack.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 13: Our Action Items -->
+                <div class="slide">
+                    <div class="slide-content">
+                        <h2>Our Action Items</h2>
+                        
+                        <h3 style="margin-top: 1.5rem;">This week:</h3>
+                        <ul class="bullet-list">
+                            <li>🎯 <strong>Test the platforms</strong> – Ask ChatGPT, Perplexity, and Claude about our clients' industries. See what sources they cite</li>
+                            <li>🔧 <strong>Audit robots.txt</strong> – Check which clients block AI bots. We might be missing citation opportunities</li>
+                            <li>📹 <strong>Plan a video</strong> – Pick one client where video could boost authority. Start planning</li>
+                        </ul>
+
+                        <h3 style="margin-top: 1.5rem;">This month:</h3>
+                        <ul class="bullet-list">
+                            <li>🚀 <strong>Content framework update</strong> – We're now optimizing EVERY piece for both SEO and GEO</li>
+                            <li>📊 <strong>Tool training</strong> – Deep dive into Search Atlas and Profund for your role at Howl</li>
+                            <li>🎯 <strong>New KPI</strong> – Start tracking "citations in AI search" alongside traditional rankings</li>
+                        </ul>
+
+                        <p style="margin-top: 2.5rem; color: var(--text-muted);"><strong style="color: var(--accent);">Let's talk:</strong> Questions about GEO, video strategy, or our tools? Slack me or let's set up a quick sync. This is where we're building our edge.</p>
+                    </div>
+                </div>
+
+                <!-- Slide 15: Closing -->
+                <div class="slide slide-title" style="--bg-x: 50%; --bg-y: 50%;">
+                    <div class="slide-content">
+                        <h1>The Future is Now</h1>
+                        <p>SEO + GEO. Ranking + Citation. Traditional + AI.</p>
+                        <p style="margin-top: 3rem; color: var(--text-muted); font-size: 1.1rem;">Let's build the next generation of search success for Howl's clients.</p>
+                        <div style="margin-top: 4rem; padding-top: 3rem; border-top: 1px solid var(--border);">
+                            <p style="color: var(--text-muted); font-size: 0.95rem;">HOWL MARKETING | www.howllouder.com</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <button class="nav-button" id="prevBtn" onclick="changeSlide(-1)">←</button>
+            <div class="slide-counter">
+                <span id="currentSlide">1</span> / <span id="totalSlides">15</span>
+            </div>
+            <button class="nav-button" id="nextBtn" onclick="changeSlide(1)">→</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = document.querySelectorAll('.slide').length;
+        document.getElementById('totalSlides').textContent = totalSlides;
+
+        function updateSlide() {
+            const slidesContainer = document.getElementById('slidesContainer');
+            const offset = -(currentSlide - 1) * 100;
+            slidesContainer.style.transform = `translateX(${offset}%)`;
+            
+            document.getElementById('currentSlide').textContent = currentSlide;
+            
+            const progress = (currentSlide / totalSlides) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            
+            document.getElementById('prevBtn').disabled = currentSlide === 1;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
+        }
+
+        function changeSlide(direction) {
+            const newSlide = currentSlide + direction;
+            if (newSlide >= 1 && newSlide <= totalSlides) {
+                currentSlide = newSlide;
+                updateSlide();
+            }
+        }
+
+        function toggleEEATInfo(pillar) {
+            const details = pillar.querySelector('.pillar-details');
+            const toggle = pillar.querySelector('.pillar-toggle');
+            
+            if (details.style.display === 'none') {
+                details.style.display = 'block';
+                toggle.textContent = 'Click to collapse';
+            } else {
+                details.style.display = 'none';
+                toggle.textContent = 'Click to expand';
+            }
+        }
+
+        function toggleFeature(feature) {
+            const details = feature.querySelector('.feature-details');
+            const toggle = feature.querySelector('.feature-toggle');
+            
+            if (details.style.display === 'none') {
+                details.style.display = 'block';
+                toggle.textContent = 'Collapse';
+            } else {
+                details.style.display = 'none';
+                toggle.textContent = 'Tap to expand';
+            }
+        }
+
+        function toggleBenefit(benefit) {
+            const details = benefit.querySelector('.benefit-details');
+            const toggle = benefit.querySelector('.benefit-toggle');
+            
+            if (details.style.display === 'none') {
+                details.style.display = 'block';
+                toggle.textContent = 'Collapse';
+            } else {
+                details.style.display = 'none';
+                toggle.textContent = 'Expand';
+            }
+        }
+
+        function toggleCardInfo(card) {
+            const details = card.querySelector('.card-details');
+            const toggle = card.querySelector('.card-toggle');
+            
+            if (details.style.display === 'none') {
+                details.style.display = 'block';
+                toggle.textContent = 'Click to collapse';
+            } else {
+                details.style.display = 'none';
+                toggle.textContent = 'Click to expand';
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+        });
+
+        updateSlide();
+    </script>
+</body>
+</html>
